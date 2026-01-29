@@ -1,0 +1,360 @@
+/* Pennsylvania Learner's Permit Prep - Styles */
+
+:root {
+  --bg: #f5f5f5;
+  --surface: #fff;
+  --text: #1a1a1a;
+  --text-muted: #555;
+  --accent: #003366;
+  --accent-hover: #004080;
+  --border: #ddd;
+  --correct: #1a7f37;
+  --wrong: #b91c1c;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Header */
+.site-header {
+  background: var(--accent);
+  color: #fff;
+  padding: 1.5rem 0;
+  margin-bottom: 2rem;
+}
+
+.site-header h1 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.5rem;
+}
+
+.site-header .tagline {
+  margin: 0 0 1rem 0;
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
+
+.main-nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.main-nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius);
+  background: rgba(255,255,255,0.15);
+}
+
+.main-nav a:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+/* Main content */
+.main-content {
+  flex: 1;
+  padding-bottom: 2rem;
+}
+
+.view.hidden {
+  display: none !important;
+}
+
+.view-header {
+  margin-bottom: 1.5rem;
+}
+
+.view-header h2 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.35rem;
+}
+
+.progress-text {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Home view */
+.hero {
+  background: var(--surface);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+
+.hero h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.25rem;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.mode-cards {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.card {
+  display: block;
+  background: var(--surface);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  border: 2px solid transparent;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(0,51,102,0.15);
+}
+
+.card h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.official-links {
+  background: var(--surface);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.official-links h3 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+}
+
+.official-links ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.official-links a {
+  color: var(--accent);
+}
+
+.official-links a:hover {
+  text-decoration: underline;
+}
+
+/* Question block (shared by study, practice, review) */
+.question-block {
+  background: var(--surface);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 1rem;
+}
+
+.question-block h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.choices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.choices li {
+  margin: 0.5rem 0;
+}
+
+.choices label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 4px;
+}
+
+.choices label:hover {
+  background: var(--bg);
+}
+
+.choices input[type="radio"] {
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.choices li.correct label {
+  background: #dcfce7;
+}
+
+.choices li.wrong label {
+  background: #fee2e2;
+}
+
+.answer-feedback {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: var(--radius);
+}
+
+.answer-feedback.correct {
+  background: #dcfce7;
+  border-left: 4px solid var(--correct);
+}
+
+.answer-feedback.wrong {
+  background: #fee2e2;
+  border-left: 4px solid var(--wrong);
+}
+
+.answer-feedback .explanation {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* Buttons */
+button,
+.btn {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+}
+
+button:hover,
+.btn:hover {
+  background: var(--accent-hover);
+}
+
+button.secondary {
+  background: var(--text-muted);
+}
+
+button.secondary:hover {
+  background: #444;
+}
+
+.study-actions,
+.practice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Practice test */
+#practice-start {
+  background: var(--surface);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+#practice-start p {
+  margin: 0 0 1rem 0;
+}
+
+#practice-begin {
+  padding: 0.75rem 1.5rem;
+  font-size: 1.1rem;
+}
+
+#practice-results {
+  background: var(--surface);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-top: 1rem;
+}
+
+#practice-results.pass {
+  border-left: 4px solid var(--correct);
+}
+
+#practice-results.fail {
+  border-left: 4px solid var(--wrong);
+}
+
+#practice-results h3 {
+  margin: 0 0 0.5rem 0;
+}
+
+#practice-results .wrong-list {
+  margin-top: 1rem;
+}
+
+#practice-results .wrong-item {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+#practice-results .wrong-item:last-child {
+  border-bottom: none;
+}
+
+#practice-results button {
+  margin-top: 1rem;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 1rem 0;
+  margin-top: auto;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}
+
+.site-footer a {
+  color: var(--accent);
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}

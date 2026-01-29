@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pennsylvania Learner's Permit Prep</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Pennsylvania Learner's Permit Prep</h1>
+      <p class="tagline">Based on the official PA Driver's Manual. Free practice for your knowledge test.</p>
+      <nav class="main-nav">
+        <a href="#" data-route="home">Home</a>
+        <a href="#study" data-route="study">Study</a>
+        <a href="#practice" data-route="practice">Practice Test</a>
+        <a href="#review" data-route="review">Review Wrong</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content container">
+    <div id="view-home" class="view">
+      <section class="hero">
+        <h2>Get Ready for Your PA Permit Test</h2>
+        <p>The real test has 18 questions; you need 15 correct to pass. Use this site to study and practice.</p>
+      </section>
+      <section class="mode-cards">
+        <a href="#study" class="card">
+          <h3>Study All Questions</h3>
+          <p>Go through every question at your own pace. See answers and explanations.</p>
+        </a>
+        <a href="#practice" class="card">
+          <h3>Practice Test</h3>
+          <p>18 random questions, just like the real test. Need 15 correct to pass.</p>
+        </a>
+        <a href="#review" class="card">
+          <h3>Review Wrong</h3>
+          <p>Study only the questions you got wrong or marked for review.</p>
+        </a>
+      </section>
+      <section class="official-links">
+        <h3>Official PA Resources</h3>
+        <ul>
+          <li><a href="https://pa.gov/agencies/dmv/driver-services/pennsylvania-drivers-manual/test-your-knowledge.html" target="_blank" rel="noopener">PA Test Your Knowledge</a></li>
+          <li><a href="https://pa.gov/agencies/dmv/driver-services/pennsylvania-drivers-manual/test-your-knowledge.html" target="_blank" rel="noopener">Sample Knowledge Test PDFs (Ch 2, 3, 4)</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <div id="view-study" class="view hidden">
+      <div class="view-header">
+        <h2>Study Mode</h2>
+        <p class="progress-text">Question <span id="study-index">1</span> of <span id="study-total">0</span></p>
+      </div>
+      <div id="study-content"></div>
+      <div class="study-actions">
+        <button type="button" id="study-prev">Previous</button>
+        <button type="button" id="study-submit">Show Answer</button>
+        <button type="button" id="study-next">Next</button>
+        <button type="button" id="study-wrong" class="secondary">Mark for Review</button>
+      </div>
+    </div>
+
+    <div id="view-practice" class="view hidden">
+      <div class="view-header">
+        <h2>Practice Test</h2>
+        <p class="progress-text">18 questions, need 15 correct to pass.</p>
+      </div>
+      <div id="practice-start">
+        <p>Click below to start a new practice test. You will get 18 random questions.</p>
+        <button type="button" id="practice-begin">Start Practice Test</button>
+      </div>
+      <div id="practice-test" class="hidden">
+        <p class="progress-text">Question <span id="practice-index">1</span> of 18</p>
+        <div id="practice-content"></div>
+        <div class="practice-actions">
+          <button type="button" id="practice-prev">Previous</button>
+          <button type="button" id="practice-next">Next</button>
+          <button type="button" id="practice-grade">Grade Test</button>
+        </div>
+      </div>
+      <div id="practice-results" class="hidden"></div>
+    </div>
+
+      <div id="view-review" class="view hidden">
+      <div class="view-header">
+        <h2>Review Wrong</h2>
+        <p class="progress-text" id="review-progress">Questions you marked wrong or missed on practice tests.</p>
+      </div>
+      <div id="review-empty" class="hidden">
+        <p>No questions in your review list. Mark questions in Study mode or save wrong answers after a Practice Test.</p>
+      </div>
+      <div id="review-content" class="hidden"></div>
+      <div id="review-actions" class="study-actions hidden">
+        <button type="button" id="review-prev">Previous</button>
+        <button type="button" id="review-submit">Show Answer</button>
+        <button type="button" id="review-next">Next</button>
+        <button type="button" id="review-remove" class="secondary">Remove from Review</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Pennsylvania learner's permit practice. Based on the official PA Driver's Manual.</p>
+      <p>
+        <a href="https://pa.gov/agencies/dmv/driver-services/pennsylvania-drivers-manual/test-your-knowledge.html" target="_blank" rel="noopener">PA Test Your Knowledge</a> |
+        <a href="https://pa.gov/agencies/dmv/driver-services/pennsylvania-drivers-manual/test-your-knowledge.html" target="_blank" rel="noopener">Sample Test PDFs</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/study.js"></script>
+  <script src="js/practice.js"></script>
+  <script src="js/review.js"></script>
+</body>
+</html>
