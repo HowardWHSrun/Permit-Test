@@ -25,6 +25,11 @@
     return window.PAPermitApp && window.PAPermitApp.getQuestions ? window.PAPermitApp.getQuestions() : [];
   }
 
+  function escapeAttr(s) {
+    if (typeof s !== 'string') return '';
+    return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
   function renderQuestion(question, index, total, selectedIndex, showAnswer) {
     const correctIndex = question.correct;
     const correctAnswer = question.choices[correctIndex];
@@ -32,6 +37,9 @@
     const name = 'study-choice';
 
     let html = '<div class="question-block">';
+    if (question.image) {
+      html += '<img src="' + escapeAttr(question.image) + '" alt="Traffic sign" class="question-image" loading="lazy">';
+    }
     html += '<h3>' + escapeHtml(question.question) + '</h3>';
     html += '<ul class="choices">';
     question.choices.forEach(function (c, i) {

@@ -1,6 +1,6 @@
 # Pennsylvania Learner's Permit Prep
 
-Free practice for the Pennsylvania learner's permit knowledge test. Based on the official PA Driver's Manual.
+Free practice for the Pennsylvania learner's permit knowledge test. Questions are aligned with the **Pennsylvania Driver's Manual (PUB 95)**, including official Chapter 2 Review wording where used. Also includes questions from the [Pennsylvania Permit Test Questions Quizlet set](https://quizlet.com/287661358/pennsylvania-permit-test-questions-flash-cards/) (95-card set; 15 integrated as multiple choice).
 
 - **Study** – Go through all 200 questions with answers and explanations
 - **Practice Test** – 18 random questions (need 15 correct to pass, like the real test)

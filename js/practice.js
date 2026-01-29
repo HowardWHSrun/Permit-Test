@@ -51,9 +51,17 @@
     return div.innerHTML;
   }
 
+  function escapeAttr(s) {
+    if (typeof s !== 'string') return '';
+    return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
   function renderPracticeQuestion(question, questionNumber, selectedIndex) {
     const name = 'practice-choice-' + questionNumber;
     let html = '<div class="question-block">';
+    if (question.image) {
+      html += '<img src="' + escapeAttr(question.image) + '" alt="Traffic sign" class="question-image" loading="lazy">';
+    }
     html += '<h3>' + escapeHtml(question.question) + '</h3>';
     html += '<ul class="choices">';
     question.choices.forEach(function (c, i) {
@@ -168,7 +176,12 @@
           const correctAnswer = q.choices[q.correct];
           const div = document.createElement('div');
           div.className = 'wrong-item';
-          div.innerHTML = '<p><strong>' + escapeHtml(q.question) + '</strong></p><p>Correct answer: ' + escapeHtml(correctAnswer) + '</p>' + (q.explanation ? '<p class="explanation">' + escapeHtml(q.explanation) + '</p>' : '');
+          let itemHtml = '';
+          if (q.image) {
+            itemHtml += '<img src="' + escapeAttr(q.image) + '" alt="Sign" class="question-image" loading="lazy">';
+          }
+          itemHtml += '<p><strong>' + escapeHtml(q.question) + '</strong></p><p>Correct answer: ' + escapeHtml(correctAnswer) + '</p>' + (q.explanation ? '<p class="explanation">' + escapeHtml(q.explanation) + '</p>' : '');
+          div.innerHTML = itemHtml;
           wrongList.appendChild(div);
         });
         resultsDiv.appendChild(wrongList);
